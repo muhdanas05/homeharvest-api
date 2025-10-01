@@ -33,7 +33,6 @@ class ScrapeParams(BaseModel):
     extra_property_data: Optional[bool] = False
     exclude_pending: Optional[bool] = False
     limit: Optional[int] = None
-    pending_date: Optional[str] = None 
 
 class ScrapeResponse(BaseModel):
     count: int
@@ -73,7 +72,6 @@ def scrape(params: ScrapeParams):
             extra_property_data=params.extra_property_data,
             exclude_pending=params.exclude_pending,
             limit=params.limit,
-            pending_date=params.pending_date,
         )
         print(f"Scraping completed. Found {len(result) if hasattr(result, '__len__') else 1} results")
     except Exception as e:
